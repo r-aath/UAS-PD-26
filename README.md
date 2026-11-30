@@ -1,36 +1,44 @@
 # MotoTrack
-MotoTrack adalah GUI desktop berbasis Python untuk mengelola antrian bengkel. Admin mencatat kendaraan dan jenis layanan, sistem membuat nomor antrian otomatis dan membagi ke _service bay_. Ada layar admin dan layar publik yang menampilkan antrian pelanggan. Data disimpan di .json, .csv, dan .log. Pelanggan akan menerima update tentang status pengerjaan melalui Whatsapp.
+
+Sistem manajemen antrian untuk bengkel berbasis Python + tkinter. Sistem dapat membantu pengelolaan antrian, mencatat kendaraan dan jenis layanan, membuat nomor antrian otomatis serta pembagian ke _service bay_ yang tersedia. 
+
+Proyek Akhir UAS Pemrograman Dasar 2026.
 
 ## Fitur Utama
-- Multi jenis layanan bengkel, masing-masing punya prefix nomor dan durasi estimasi (misal SR001 servis ringan, SB001 servis berat).
-- Multi loket yang dapat diaktifkan atau dinonaktifkan.
-- Antrean diambil FIFO, status tiket berjalan: Terdaftar → Dikerjakan → Selesai → Diambil.
-- Estimasi pengerjaan selesai.
-- Layar publik _auto-refresh_.
-- Penyimpanan permanen (data tidak hilang saat app ditutup).
-- Riwayat layanan dan jumlah pelanggan.
-- Tiket servis.
-- Sistem update status kendaraan pelanggan melalui WhatsApp.
 
-## Struktur Direktori Folder
+- Pendaftaran kendaraan lewat form pop-up
+- Nomor antrean otomatis per jenis layanan
+- Status tiket: `Terdaftar → Dikerjakan → Selesai → Diambil` (opsional `Batal`)
+- Estimasi waktu selesai
+- Dua layar: **Admin** (kelola tiket) dan **Publik** (layar ruang tunggu, _auto-refresh_)
+- Log aktivitas
+- _Multi service bay_ yang dapat diaktifkan atau dinonaktifkan
+- Penyimpanan data permanen yang dapat diambil kembali
+- Rekap riwayat layanan
+- Tiket Servis
+- Sistem update status kendaraan pelanggan melalui WhatsApp
+
+## Struktur Proyek
+
 ```
-moto-track/
-├── data/state.json
-├── data/activity.log
-├── exports/riwayat__YYYY-MM-DD.csv
-├── tickets/A-BBB.txt
-├── main.py
-├── manager.py
-├── models.py
-├── storage.py 
-├── README.md 
+mototrack/
+├── main.py         # GUI Utama
+├── manager.py      # QueueManager: antrian, status, ETA
+├── models.py       # Service, Customer, Bays
+├── storage.py      # Storage: baca/tulis file
+├── data/
+│   ├── state.json     # data utama
+│   └── activity.log   # log aktivitas
+├── exports/           # riwayat layanan harian (.csv)
+├── tickets/           # tiket per nomor antrian (.txt)
+└── assets/            # elemen statik UI aplikasi
 ```
-## Detail Proyek
-Dosen Pengampu: Sabrina Amelialevi, S.Kom, M.Kom
-
-Anggota Kelompok:
-1. Hendarwan Raditya Harsinanto
-2. Ricky
-3. Arory Putra Setiaboma 
-
-Dibuat dengan tujuan penyelesaian proyek akhir UAS Pemrograman Dasar 2026.
+## Kelompok
+ 
+| Nama | NIM | Bagian |
+| --- | --- | --- |
+| Hendarwan Raditya Harsinanto | 26031554066 | Source Code Aplikasi |
+| Ricky | 26031554088 | Laporan Akhir Proyek |
+| Arory Putra Setiaboma | 26031554142 | UI/UX Aplikasi |
+ 
+Dosen pengampu: Sabrina Amelialevi, S.Kom, M.Kom
