@@ -1,6 +1,6 @@
 # PRD: MotoTrack, Sistem Manajemen Antrean Bengkel
 
-Proyek UAS Pemrograman Dasar 2026. Python + tkinter. Penyimpanan JSON, CSV, dan TXT.
+Proyek UAS Pemrograman Dasar 2026. Python + tkinter. Penyimpanan JSON, CSV, dan LOG.
 
 ## 1. Ringkasan
 
